@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow — Студентський Хаб</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="student-header">
+            <h1>🎓 StudyFlow</h1>
+            <p id="current-date"></p>
+        </header>
+
+        <main class="grid-layout">
+            <section class="card timer-card">
+                <div class="mode-switch">
+                    <button onclick="setTimer(25, 'Focus')">Pomodoro</button>
+                    <button onclick="setTimer(50, 'Deep Work')">Deep Work</button>
+                    <button onclick="setTimer(5, 'Break')">Break</button>
+                </div>
+                <h2 id="timer-label">Focus Time</h2>
+                <div class="timer-display" id="timer">25:00</div>
+                <div class="timer-controls">
+                    <button id="start-btn" class="main-btn">Start</button>
+                    <button id="reset-btn" class="secondary-btn">↺</button>
+                </div>
+            </section>
+
+            <section class="card calendar-card">
+                <div class="calendar-header">
+                    <button id="prev-month">❮</button>
+                    <h3 id="month-year"></h3>
+                    <button id="next-month">❯</button>
+                </div>
+                <div class="calendar-grid-wrapper">
+                    <div class="calendar-weekdays">
+                        <span>Пн</span><span>Вв</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span>
+                    </div>
+                    <div class="calendar-days" id="calendar-days"></div>
+                </div>
+                <p id="selected-date-info">Оберіть дату для дедлайнів</p>
+            </section>
+
+            <section class="card todo-card">
+                <h3>📅 Дедлайни на <span id="target-date-display">...</span></h3>
+                <div class="input-group">
+                    <input type="text" id="todo-input" placeholder="Назва завдання...">
+                    <button id="add-btn">+</button>
+                </div>
+                <ul id="todo-list"></ul>
+            </section>
+
+            <section class="card notes-card">
+                <h3>📝 Записки</h3>
+                <textarea id="student-notes" placeholder="Ваші ідеї..."></textarea>
+                <p class="status-save">● Автозбереження увімкнено</p>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
